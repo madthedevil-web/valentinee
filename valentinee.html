@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 45px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    #timer {
+      font-size: 24px;
+      margin-top: 10px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 25px;
+      margin: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background-color: #ff2e63;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.15);
+    }
+
+    #no {
+      background-color: black;
+      color: white;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<div id="timer">Time left: 15</div>
+
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no">No 😢</button>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const music = document.getElementById("bgMusic");
+
+  let size = 1;
+
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // Start music on first click anywhere (browser-safe)
+  document.addEventListener("click", function() {
+    music.play();
+  }, { once: true });
+
+  // Run away when cursor is near
+  document.addEventListener("mousemove", function(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(
+      e.clientX - (rect.left + rect.width/2),
+      e.clientY - (rect.top + rect.height/2)
+    );
+
+    if (distance < 150) {
+      moveButton();
+      if (size > 0.3) {
+        size -= 0.05;
+        noBtn.style.transform = "scale(" + size + ")";
+      }
+    }
+  });
+
+  // Prevent clicking No
+  noBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveButton();
+  });
+
+  setInterval(moveButton, 1200);
+  moveButton();
+
+  function yesClicked() {
+    music.play(); // ensure music plays
+    document.body.innerHTML = "<h1 style='margin-top:200px;font-size:60px;'>YAYYYYY 💕💞💘</h1>";
+    startHearts();
+
+    setTimeout(() => {
+      window.location.href = "https://wa.me/?text=She%20said%20YES%20to%20being%20my%20Valentine%20💖";
+    }, 4000);
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 150);
+  }
+
+  // Countdown pressure
+  let timeLeft = 15;
+  const timer = document.getElementById("timer");
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timer.innerText = "Time left: " + timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      timer.innerText = "Too late… You are my Valentine now 😌💘";
+    }
+  }, 1000);
+
+</script>
+
+</body>
+</html>
